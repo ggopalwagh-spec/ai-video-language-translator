@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Video Language Translator</title>
+<style>
+:root{color-scheme:dark;--red:#ff3048;--bg:#09090d;--panel:#15151d;--muted:#a4a4b2}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#210910,#09090d 42%);font:16px system-ui,Arial;color:#fff}
+main{max-width:760px;margin:auto;padding:22px 16px 48px}.brand{font-weight:800;font-size:25px;letter-spacing:-.7px}.brand span{color:var(--red)}
+.tag{color:var(--muted);font-size:13px;margin-top:5px}.card{background:#15151ddd;border:1px solid #30303a;border-radius:18px;padding:18px;margin-top:18px;box-shadow:0 12px 35px #0005}
+h2{font-size:18px;margin:0 0 14px}.upload{border:1.5px dashed #666675;border-radius:14px;padding:26px 12px;text-align:center;background:#0e0e14}
+.upload strong{display:block;margin:8px 0}.btn{border:0;border-radius:12px;background:var(--red);color:#fff;font-weight:750;padding:13px 16px;width:100%;font-size:15px;margin-top:12px}
+input[type=file]{display:none}.field{margin-top:14px}label{display:block;color:#d5d5df;font-size:13px;margin-bottom:7px}
+select{width:100%;padding:13px;background:#0d0d13;color:white;border:1px solid #393944;border-radius:10px;font-size:15px}
+video{width:100%;border-radius:12px;margin-top:14px;background:#000;max-height:360px}.note{color:var(--muted);font-size:12px;line-height:1.5;margin-top:12px}
+.status{background:#271a0b;border:1px solid #72501e;color:#ffd89b;padding:12px;border-radius:11px;font-size:13px;line-height:1.5;margin-top:14px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.step{background:#101017;border-radius:11px;padding:12px 8px;text-align:center;font-size:12px;color:#c9c9d4}.step b{display:block;color:#fff;font-size:18px;margin-bottom:5px}
+footer{text-align:center;color:#777786;font-size:12px;margin-top:22px}
+</style></head>
+<body><main>
+<header><div class="brand">AI VIDEO <span>TRANSLATOR</span></div><div class="tag">Translate video voice into another language</div></header>
+<section class="card"><h2>1. Upload your video</h2>
+<div class="upload"><div style="font-size:30px">⬆️</div><strong>Choose a video from your phone</strong><div class="tag">MP4, MOV, WEBM · Select a file to preview</div>
+<label class="btn" for="videoFile" style="display:block;cursor:pointer">Choose Video</label><input id="videoFile" type="file" accept="video/*"></div>
+<div id="preview"></div><div id="fileInfo" class="note">No video selected.</div></section>
+<section class="card"><h2>2. Select languages</h2>
+<div class="field"><label for="source">Original language</label><select id="source"><option value="auto">Auto detect</option><option>Chinese</option><option>Hindi</option><option>English</option><option>Japanese</option><option>Korean</option><option>Spanish</option><option>Arabic</option></select></div>
+<div class="field"><label for="target">Translate voice into</label><select id="target"><option>Hindi</option><option>English</option><option>Chinese</option><option>Japanese</option><option>Korean</option><option>Spanish</option><option>Arabic</option><option>Marathi</option></select></div>
+<div class="field"><label for="style">Voice style</label><select id="style"><option>Natural AI voice</option><option>Male voice</option><option>Female voice</option></select></div>
+<div class="field"><label><input type="checkbox" id="subs" checked> Add translated subtitles</label></div>
+<button class="btn" id="start">Start translation</button>
+<div class="status" id="status">Demo interface ready. Video selection and preview work; AI transcription, translation, voice generation and MP4 export need a processing server.</div>
+<p class="note">Privacy: this demo previews the selected video locally in your browser. It does not upload your video anywhere.</p></section>
+<section class="card"><h2>How it will work</h2><div class="steps"><div class="step"><b>①</b>Speech to text</div><div class="step"><b>②</b>Translate + AI voice</div><div class="step"><b>③</b>Export MP4</div></div></section>
+<footer>AI Video Translator · Free prototype</footer></main>
+<script>
+const input=document.getElementById('videoFile'), preview=document.getElementById('preview'), info=document.getElementById('fileInfo');
+let currentUrl=null;
+input.addEventListener('change',()=>{const f=input.files&&input.files[0];if(!f)return;if(currentUrl)URL.revokeObjectURL(currentUrl);currentUrl=URL.createObjectURL(f);preview.innerHTML='';const v=document.createElement('video');v.controls=true;v.src=currentUrl;preview.appendChild(v);info.textContent=f.name+' · '+(f.size/1024/1024).toFixed(1)+' MB';});
+document.getElementById('start').addEventListener('click',()=>{const f=input.files&&input.files[0];const s=document.getElementById('status');if(!f){s.textContent='Please choose a video first.';return;}const from=document.getElementById('source').value,to=document.getElementById('target').value;if(from===to){s.textContent='Choose a different target language.';return;}s.textContent='Your video is selected and settings are ready. AI processing is not connected yet; next we need to add the free transcription, translation and voice-generation backend.';});
+</script></body></html>
